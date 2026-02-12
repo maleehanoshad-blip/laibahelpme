@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Blue Page</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: #cce7ff; /* soft blue background */
+    color: #fff;
+    padding-top: 80px;
+}
+h1 {
+    color: #0033cc; /* dark blue header */
+    font-size: 36px;
+    margin-bottom: 40px;
+}
+button {
+    padding: 15px 30px;
+    margin: 20px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    color: white;
+}
+#option1 { background-color: #3366ff; }
+#option2 { background-color: #3399ff; }
+#option1:hover, #option2:hover { transform: scale(1.1); }
+#screenshotBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #0066cc;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+#result {
+    margin-top: 40px;
+    font-size: 28px;
+    color: #0033cc;
+}
+.popup {
+    position: absolute;
+    font-size: 50px;
+    animation: popupAnim 1s ease forwards;
+}
+@keyframes popupAnim {
+    0% { transform: scale(0); opacity:0; }
+    50% { transform: scale(1.5); opacity:1; }
+    100% { transform: scale(1); opacity:1; }
+}
+</style>
+</head>
+<body>
+
+<div id="content">
+    <h1>Laiba, ab mai kiya karun?</h1>
+    <button id="option1" onclick="handleClick('cry')">Maleeha beta ab aap gae</button>
+    <button id="option2" onclick="handleClick('heart')">Maleeha beta kuch nhi hoga</button>
+
+    <div id="result"></div>
+</div>
+
+<button id="screenshotBtn" onclick="takeScreenshot()">Take Screenshot</button>
+
+<script>
+function handleClick(type) {
+    const content = document.getElementById('content');
+
+    // Create popup emoji element
+    const popup = document.createElement('div');
+    popup.classList.add('popup');
+    popup.style.top = '150px';
+    popup.style.left = '50%';
+    popup.style.transform = 'translateX(-50%)';
+
+    if(type === 'cry') {
+        popup.innerText = "😢";
+    } else if(type === 'heart') {
+        popup.innerText = "❤️";
+    }
+
+    content.appendChild(popup);
+
+    // Remove popup after 1.5 seconds
+    setTimeout(() => { popup.remove(); }, 1500);
+
+    // Show fixed message after click
+    document.getElementById('result').innerText = "Shukriya Laiba";
+}
+
+// Screenshot function
+function takeScreenshot() {
+    html2canvas(document.getElementById('content')).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'screenshot.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    });
+}
+</script>
+
+</body>
+</html>
